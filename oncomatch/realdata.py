@@ -12,11 +12,31 @@ _BULLET = re.compile(r"^\s*(?:[\*\-•–]|\d{1,2}[\.\)])\s+")
 _HEADER = re.compile(r"^\s*\**\s*(inclusion|exclusion)\s+criteria\s*:?\s*\**\s*$", re.I)
 
 
+_INLINE_HEADER = re.compile(r"\s*\(?\b(?:Key\s+)?(Inclusion|Exclusion)\s+Criteria\b[^\n]*")
+_SENTENCE = re.compile(r"(?<=[a-z0-9\)\]])\.\s+(?=[A-Z])")
+
+
+def split_sentences(line: str):
+    return [x.strip() for x in _SENTENCE.split(line) if x.strip()]
+
+
 def split_criteria(text: str):
+    """Criterion lines from raw eligibility text; see _split_lines for the rules. Each line is also split
+    into sentences, so 'ECOG 0 or 1. Patients must have adequate function:' becomes two criteria."""
+    out = []
+    for kind, line in _split_lines(text):
+        out += [(kind, x) for x in split_sentences(line)]
+    return out
+
+
+def _split_lines(text: str):
     """Return [(kind, line)]. Bullets start a criterion; unbulleted lines continue the previous one.
     Text before any header counts as inclusion (flagged by the caller if no header was seen)."""
     kind, out, cur = "inclusion", [], None
-    lines = text.replace("\r", "").split("\n")
+    # a header glued onto the end of a line ("... ECOG 0-1 Key Exclusion Criteria (Module 2)") becomes its own line
+    text = "\n".join(_INLINE_HEADER.sub(lambda m: "\n" + m.group(1) + " Criteria:", ln) if not _HEADER.match(ln) else ln
+                     for ln in text.replace("\r", "").split("\n"))
+    lines = text.split("\n")
     has_bullets = any(_BULLET.match(x) for x in lines)  # no bullets at all: every line is its own criterion
     for raw in lines:
         if not raw.strip():

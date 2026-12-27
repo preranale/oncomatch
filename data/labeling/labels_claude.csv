@@ -1,0 +1,121 @@
+id,label,note
+0,correct,
+1,not_covered,
+2,not_covered,
+3,not_covered,
+4,missed,cancer + stage + zero prior therapy; should have parsed
+5,not_covered,"no limit on prior regimens, so nothing to enforce"
+6,not_covered,
+7,correct,
+8,not_covered,
+9,not_covered,
+10,correct,
+11,not_covered,
+12,not_covered,
+13,not_covered,
+14,wrong,"toxicity grade, not a count of prior lines"
+15,not_covered,
+16,not_covered,
+17,partial,'atypical' EGFR mutations are specific subtypes; parse accepts any EGFR variant
+18,not_covered,
+19,wrong,exclusion parsed backwards: would exclude breast cancer patients
+20,correct,
+21,not_covered,
+22,correct,
+23,correct,
+24,not_covered,
+25,wrong,huge multi-condition paragraph squeezed into one prior_lines value
+26,not_covered,leptomeningeal disease is not the same as brain parenchymal metastases (borderline)
+27,wrong,melanoma only describes who the LDH rule applies to
+28,not_covered,
+29,not_covered,
+30,correct,
+31,wrong,"washout timing in weeks, not lines of therapy"
+32,correct,
+33,wrong,HER2-NEGATIVE parsed as HER2-positive (negation lost)
+34,not_covered,
+35,wrong,NON-melanoma skin cancer matched as melanoma
+36,not_covered,
+37,not_covered,
+38,wrong,"endocrine therapy history, not a count of lines"
+39,wrong,"toxicity recovery, not prior lines"
+40,wrong,prior-drug rule; stage words are incidental
+41,not_covered,
+42,not_covered,
+43,correct,
+44,not_covered,
+45,not_covered,
+46,wrong,creatinine CLEARANCE (mL/min) is not serum creatinine
+47,not_covered,
+48,wrong,exclusion of 'absence of KRAS mutation' parsed as exclude KRAS-positive: opposite meaning
+49,correct,
+50,wrong,"creatinine CLEARANCE, not serum creatinine"
+51,not_covered,
+52,not_covered,
+53,correct,
+54,not_covered,
+55,not_covered,
+56,partial,"BRAF positive correct, but HCC (cancer type) and part-specific condition ignored"
+57,correct,
+58,wrong,exclusion is about CSF-only disease; parse would exclude anyone with brain mets
+59,partial,"exclusion covers EGFR, ALK, ROS1, BRAF, MET, RET, RAS; only EGFR captured"
+60,wrong,conditional lead-in ('in case of 1-4 brain mets'); count ignored and presence not actually required
+61,not_covered,
+62,not_covered,
+63,correct,
+64,correct,
+65,not_covered,
+66,partial,six KRAS variants listed; only G12C and G12D kept
+67,wrong,"parsed as exclude stage>=3, but text excludes stage IV or cN3 (node stage)"
+68,missed,PIK3CA is not in the gene list; biomarker line should have parsed
+69,correct,"consent clause ignored (administrative, not counted against the parse)"
+70,not_covered,
+71,not_covered,
+72,correct,"correct ECOG, but a section header was glued onto the line (splitter bug)"
+73,not_covered,
+74,wrong,liver enzyme rule; 'liver metastases' triggered brain_mets
+75,not_covered,section header glued onto the line (splitter bug)
+76,partial,melanoma correct but Stage III/IV ignored
+77,missed,lung adenocarcinoma + locally advanced/metastatic; should have parsed
+78,not_covered,
+79,partial,colorectal correct but KRAS G12C/G12S requirement ignored
+80,not_covered,
+81,not_covered,
+82,wrong,"months of TKI therapy, not lines"
+83,not_covered,
+84,not_covered,
+85,partial,PACC is a specific EGFR subgroup; parse accepts any EGFR variant
+86,not_covered,
+87,wrong,viral infection rule; brain_mets false positive
+88,correct,
+89,partial,stage III/IV correct but 'after at least 1 prior line' ignored
+90,not_covered,
+91,missed,breast cancer + HER2-negative; negative biomarkers not supported yet
+92,wrong,second-primary exclusion parsed as excluding all breast cancer patients
+93,wrong,giant paragraph; prior_lines>=6 is nonsense
+94,correct,
+95,not_covered,
+96,missed,more than two chemo regimens = prior_lines exclusion; should have parsed
+97,correct,
+98,partial,brain mets required but size >=5 mm ignored
+99,correct,
+100,wrong,'other malignancies outside colorectal' parsed as excluding colorectal
+101,not_covered,
+102,wrong,"x ULN is relative to normal limit, parse treated it as 1.5 mg/dL"
+103,not_covered,
+104,missed,under 19 = age exclusion; should have parsed
+105,not_covered,
+106,partial,'under 18' parsed as <=18 (boundary off by one)
+107,wrong,infections; brain_mets false positive
+108,partial,six KRAS variants plus amplification; only G12C and G12D kept
+109,not_covered,
+110,wrong,"toxicity recovery, not prior lines"
+111,wrong,other cancer exclusion with exceptions; parsed as excluding breast
+112,not_covered,
+113,missed,NSCLC + stage + prior lines + MET exon 14; should have parsed
+114,correct,
+115,partial,exceptions for treated brain mets ignored
+116,not_covered,
+117,wrong,"'eligible if' is permission, parse REQUIRES brain mets"
+118,not_covered,
+119,not_covered,

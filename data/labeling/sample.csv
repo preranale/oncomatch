@@ -1,7 +1,7 @@
 ﻿id,nct_id,kind,line,system_output,label,note
-0,NCT07958743,inclusion,ECOG performance status 0 or 1,"ecog between (0.0, 1.0)",,
-1,NCT07524322,exclusion,Receipt of any local or systemic anticancer therapy or investigational anticancer agent within a protocol-defined washout period prior to study treatment.,(abstained),,
-2,NCT05770544,exclusion,receiving antiretroviral therapy (ART) that does not interact with IMP (patients should be on established ART for at least four weeks); and,(abstained),,
+0,NCT07958743,inclusion,ECOG performance status 0 or 1,"ecog between (0.0, 1.0)",correct,
+1,NCT07524322,exclusion,Receipt of any local or systemic anticancer therapy or investigational anticancer agent within a protocol-defined washout period prior to study treatment.,(abstained),not_covered,"washout timing, not prior-line count"
+2,NCT05770544,exclusion,receiving antiretroviral therapy (ART) that does not interact with IMP (patients should be on established ART for at least four weeks); and,(abstained),not_covered,
 3,NCT03175224,inclusion,"For all prior anticancer treatment, a duration of 30 days or 5 half-lives of the agents used, whichever is shorter, must have elapsed, and any encountered toxicity must have resolved to levels meeting all the other eligibility criteria prior to the first dose of study treatment. Palliative radiotherapy to non-target lesions should be completed within 2 weeks prior to APL-101 administration.",(abstained),,
 4,NCT06674343,inclusion,Patients had locally advanced NSCLC or metastatic NSCLC without any systemic antitumor therapy,(abstained),,
 5,NCT02332668,inclusion,Any number of prior treatment regimens,(abstained),,

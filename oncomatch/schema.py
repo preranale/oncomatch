@@ -49,6 +49,10 @@ def condition(c: Criterion, p: dict) -> str:
         ok = x >= c.value[0]
     elif c.op == "<=":
         ok = x <= c.value[0]
+    elif c.op == ">":
+        ok = x > c.value[0]
+    elif c.op == "<":
+        ok = x < c.value[0]
     elif c.op == "==":
         ok = x == c.value[0]
     elif c.op == "between":

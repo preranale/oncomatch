@@ -1,0 +1,79 @@
+"""Real ClinicalTrials.gov lines from the hand-labelled sample (data/labeling), with the expected outcome.
+
+Lines I labelled 'wrong' or 'partial' must now ABSTAIN (or parse correctly), and lines labelled 'correct'
+must still parse the same way. Expected values come from the labels, not from whatever the code outputs.
+"""
+import pytest
+
+from oncomatch.extract import Extractor
+from oncomatch.realdata import analyse_line
+
+A = None  # abstain
+
+CASES = [
+    # --- labelled correct: must keep parsing ---
+    ("inclusion", "ECOG performance status 0 or 1", ("ecog", "between", (0.0, 1.0), "")),
+    ("inclusion", "≥ 18 years of age.", ("age", ">=", (18.0,), "")),
+    ("inclusion", "Eastern Cooperative Oncology Group performance status 0-1", ("ecog", "between", (0.0, 1.0), "")),
+    ("inclusion", "ECOG Performance Status ≤ 2", ("ecog", "<=", (2.0,), "")),
+    ("inclusion", "Genetic testing indicates a BRAF V600E mutation;", ("biomarker", "has", ("V600E",), "BRAF")),
+    ("exclusion", "Symptomatic, untreated, or actively progressing CNS metastases", ("brain_mets", "has", (True,), "")),
+    ("inclusion", "Diagnosed with NSCLC through histology or cytology;", ("cancer", "==", ("NSCLC",), "")),
+    ("inclusion", "Advanced or metastatic stage IV.", ("stage", "==", (4.0,), "")),
+    ("inclusion", "At least 18 years old and has provided informed consent.", ("age", ">=", (18.0,), "")),
+    ("inclusion", "Age ≥18 years at signing informed consent form (ICF).", ("age", ">=", (18.0,), "")),
+    # --- labelled wrong/partial: must abstain ---
+    ("exclusion", "Adverse events from prior anti-cancer therapy that have not resolved to Grade ≤1 or better, with the exception of alopecia of any grade and Grade ≤2 peripheral neuropathy", A),
+    ("inclusion", "Confirmed EGFR atypical mutation.", A),
+    ("exclusion", "Discovery of a cancerous pathology (other than breast cancer for patients) during participant follow-up. For healthy volunteers:", A),
+    ("exclusion", "For participants with melanoma: lactate dehydrogenase (LDH) >2×ULN.", A),
+    ("inclusion", "Systemic therapy within at least 2 weeks or 3 half-lives, whichever is shorter, prior to enrollment.", A),
+    ("inclusion", "Documented HER2-negative tumor according to ASCO/CAP guidelines", A),
+    ("inclusion", "History of ≥1 non-melanoma skin cancer (NMSC) diagnosed within the last 5 years", A),
+    ("exclusion", "Patients who have not recovered to ≤ Grade 1 (CTCAE v5.0) from toxicities caused by prior chemotherapy, radiotherapy, and other anti-tumor therapies, including immunotherapy", A),
+    ("inclusion", "No prior ALK TKI treatment for advanced (Stage IIIB/C not amenable for multimodality treatment) or metastatic (Stage IV) disease (e.g., alectinib, brigatinib).", A),
+    ("inclusion", "Creatinine clearance ≥50 mL/min (calculated by Cockcroft-Gault formula);", A),
+    ("exclusion", "Absence of target KRAS mutations (G12/G13) in the primary tumor.", A),
+    ("inclusion", "Part 2: Patients with BRAF mutation positive tumors and HCC", A),
+    ("exclusion", "Patients with CSF dissemination only without any parenchymal brain metastases", A),
+    ("exclusion", "Phase II Cohort 1 (NSCLC):Exclude subjects with known EGFR, ALK, ROS1, BRAF, MET, RET, or RAS mutations; exclude mixed NSCLC/SCLC histology.", A),
+    ("inclusion", "In case of 1-4 brain metastases:", A),
+    ("inclusion", "\\[PDAC Expansion Cohort(s)\\] Participant has a documented KRAS G12V, G12D, G12C, G12R, G12A or G13D mutation determined by local testing.", A),
+    ("exclusion", "Metastatic (Stage IV) breast cancer or clinical node stage 3 (cN3) nodal involvement", A),
+    ("inclusion", "ALT and AST ≤2.5 × ULN (≤5 × ULN in case of liver metastases);", A),
+    ("inclusion", "Subjects with unresectable or metastatic melanoma (Stage III/IV) confirmed by histology or cytology", A),
+    ("inclusion", "Histologically confirmed diagnosis of adenocarcinoma of the colon or rectum with either a KRAS G12C or KRAS G12S mutation.", A),
+    ("inclusion", "Patients who have received at least 2-4 months of TKI therapy without progression", A),
+    ("inclusion", "Confirmed presence of EGFR PACC mutations by genetic testing at a tertiary Grade A hospital.", A),
+    ("exclusion", "Active HBV (HBsAg+ with HBV DNA >200IU/mL or >1000 copies/mL), active HCV, known HIV/AIDS", A),
+    ("inclusion", "Subject has advanced solid cancer, defined as unresectable, advanced, and/or metastatic disease (Stage III or IV) after at least 1 line of approved systemic standard of care (SOC) treatment regimen", A),
+    ("exclusion", "contralateral breast cancer", A),
+    ("inclusion", "At least one brain metastasis must be of ≥5 mm in diameter", A),
+    ("exclusion", "Diagnosed with other malignant diseases outside of colorectal cancer within 5 years prior to the first dose (excluding surgically cured basal cell carcinoma)", A),
+    ("inclusion", "Serum creatinine ≤ 1.5 × upper limit of normal (ULN)", A),
+    ("exclusion", "Active, uncontrolled infections", A),
+    ("inclusion", "\\[Other Solid Tumor Expansion Cohort\\] Participant has a documented KRAS G12V, G12D, G12C, G12R, G12A or G13D mutation or KRAS amplification (copy number \\>/=4) determined by local testing.", A),
+    ("exclusion", "Another non-cured cancer in the last 2 years, except for in situ carcinoma of the cervix, breast, prostate", A),
+    ("inclusion", "Participants with previously treated brain metastases are eligible to participate if:", A),
+    ("exclusion", "Active brain metastasis or carcinomatous meningitis. If participants have had brain metastases resected or have received radiation therapy, they may be eligible if: (1) study treatment begins at least 4 weeks from the end of brain-specific therapy", A),
+    # --- labelled missed or boundary: allowed to improve ---
+    ("exclusion", "Age < 19 years", ("age", "<", (19.0,), "")),
+    ("exclusion", "Individuals under the age of 18 years", ("age", "<", (18.0,), "")),
+    ("exclusion", "Received more than two chemotherapy regimens for metastatic breast cancer;", ("prior_lines", ">", (2.0,), "")),
+]
+
+
+@pytest.fixture(scope="module")
+def ex():
+    return Extractor()
+
+
+@pytest.mark.parametrize("kind,line,expected", CASES, ids=[f"{i}" for i in range(len(CASES))])
+def test_real_line(ex, kind, line, expected):
+    c = analyse_line(ex, kind, line)["criterion"]
+    got = None if c is None else (c.field, c.op, c.value, c.name)
+    assert got == expected, f"{line[:70]!r} -> {got}"
+
+
+def test_giant_paragraph_abstains(ex):
+    assert analyse_line(ex, "inclusion", "At least 1 prior line of therapy. " * 20)["criterion"] is None
