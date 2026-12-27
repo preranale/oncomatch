@@ -1,0 +1,58 @@
+{
+  "extraction": {
+    "A": {
+      "criterion_recall": 1.0,
+      "unparsed_rate": 0.0,
+      "silent_error_rate": 0.0
+    },
+    "B": {
+      "criterion_recall": 0.8932461873638344,
+      "unparsed_rate": 0.10675381263616558,
+      "silent_error_rate": 0.0
+    },
+    "field_acc_B_ml": 0.9498207885304659,
+    "field_acc_B_keyword": 0.8100358422939068
+  },
+  "matching": {
+    "oracle-criteria + masked records": {
+      "pairs": 24000,
+      "gold_eligible": 1342,
+      "false_eligible_rate": 0.0,
+      "pred_eligible": 482,
+      "wrongly_ruled_out": 0,
+      "eligible_surfaced_recall": 1.0,
+      "review_rate": 0.050875,
+      "review_hit_rate": 0.7043407043407044
+    },
+    "ml-extracted (bank A) + masked records": {
+      "pairs": 24000,
+      "gold_eligible": 1342,
+      "false_eligible_rate": 0.0,
+      "pred_eligible": 482,
+      "wrongly_ruled_out": 0,
+      "eligible_surfaced_recall": 1.0,
+      "review_rate": 0.050875,
+      "review_hit_rate": 0.7043407043407044
+    },
+    "ml-extracted (bank B) + masked records": {
+      "pairs": 24000,
+      "gold_eligible": 1342,
+      "false_eligible_rate": 0.0,
+      "pred_eligible": 210,
+      "wrongly_ruled_out": 0,
+      "eligible_surfaced_recall": 1.0,
+      "review_rate": 0.08191666666666667,
+      "review_hit_rate": 0.5757884028484231
+    },
+    "keyword baseline (bank B text), masked records": {
+      "pairs": 24000,
+      "gold_eligible": 1342,
+      "false_eligible_rate": 0.6644161040260065,
+      "pred_eligible": 3999,
+      "wrongly_ruled_out": 0,
+      "eligible_surfaced_recall": 1.0,
+      "review_rate": 0.0,
+      "review_hit_rate": 0.0
+    }
+  }
+}
