@@ -54,6 +54,14 @@ On unseen wording the system abstains more (sends 8.2% of pairs to review versus
 - Criteria types are limited to 8 fields. There is no ontology mapping (e.g. disease names to standard codes), no temporal reasoning and no OR/AND nesting.
 - The public data sources (ClinicalTrials.gov API, CIViC, ClinVar, NCBI) were not reachable from the environment this was built in, so nothing here has touched real data.
 
+## Roadmap (one step at a time)
+
+- [x] **Step 1:** core matcher, synthetic data, evaluation, tests (this commit)
+- [ ] **Step 2:** real ClinicalTrials.gov criteria and a hand-labelled test set
+- [ ] **Step 3:** LLM extractor behind the same interface, compared on recall, silent errors and cost
+- [ ] **Step 4:** multi-agent layer (extractor, verifier, clarifier) with every action logged
+- [ ] **Step 5:** CIViC biomarker evidence and variant normalization
+
 ## Next steps
 
 1. Pull real eligibility text from the ClinicalTrials.gov API v2 and measure how much the template-trained extractor degrades. Hand-label 50 criteria as an honest test set.
