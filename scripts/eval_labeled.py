@@ -1,6 +1,6 @@
 """Re-run the current extractor on every hand-labelled line and compare with the old output + label.
 
-    python scripts/eval_labeled.py
+    python scripts/eval_labeled.py [data/labeling/labeled_fresh_v1.csv]
 
 IMPORTANT: these 120 lines are the DEV set. The fixes were written while looking at them, so passing here
 shows the bugs are fixed, not that the system generalises. Measure generalisation on fresh lines.
@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from oncomatch.extract import Extractor  # noqa: E402
 from oncomatch.realdata import analyse_line, describe, split_sentences  # noqa: E402
 
-path = "data/labeling/labeled_v1.csv"
+path = sys.argv[1] if len(sys.argv) > 1 else "data/labeling/labeled_v1.csv"
 with open(path, newline="", encoding="utf-8-sig") as f:
     rows = list(csv.DictReader(f))
 ex = Extractor()
@@ -44,7 +44,7 @@ for r in rows:
     if "check" in key or "STILL" in key or "CHECK" in key:
         review.append((key, r, new))
 
-print("Outcome by old label (120 dev lines):")
+print(f"Outcome by old label ({len(rows)} labelled lines in {path}):")
 for k, v in sorted(tally.items()):
     print(f"  {v:3d}  {k}")
 if review:

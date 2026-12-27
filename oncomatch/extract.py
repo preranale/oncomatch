@@ -76,7 +76,14 @@ _COHORT = re.compile(r"\b(cohort|module|expansion|part\s*\d|phase\s*(?:i{1,3}|[1
 _CANCER_WORDS = re.compile(r"\b(nsclc|lung|breast|colorectal|colon|rectal|rectum|melanoma|hcc|hepatocellular|"
                            r"pancrea\w*|pdac|prostate|ovarian|gastric|bladder|renal)\b", re.I)
 _WORDNUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
+_GROUP = {"nsclc": "lung", "lung": "lung", "colon": "colorectal", "colorectal": "colorectal", "rectal": "colorectal",
+          "rectum": "colorectal", "hcc": "liver", "hepatocellular": "liver", "pdac": "pancreas"}
 MAX_LINE = 300
+
+
+def _cancer_groups(t: str):
+    """Distinct cancer types named in a line ('lung' and 'NSCLC' count once). More than one -> an OR we cannot model."""
+    return {_GROUP.get(w.lower(), w.lower()[:6]) for w in _CANCER_WORDS.findall(t)}
 
 
 def normalize(line: str) -> str:
@@ -139,6 +146,14 @@ def parse_line(kind: str, field: str, line: str):
         return mk("ecog", op, (n,)) if (n is not None and op in ("<=", ">=")) else None
 
     if field == "prior_lines":
+        # drug-specific, adverse-event, alternative ("A or B"), and qualified lines are not a plain count of lines
+        if re.search(r"adverse|toxicit|immune|discontinu|\bor have\b|\bnaive or\b|contain|\bsince\b|eligible|"
+                     r"\bregardless\b|\bwithin\b|\bfor patients\b|\bparticipants enrolled\b|enrolled in", t):
+            return None
+        if re.search(r"\bno prior (?:treatment|therapy) with\b|\bprior treatment with\b", t):
+            return None  # names a drug, not 'any systemic therapy'
+        if kind == "exclusion" and (re.search(r"\bnaive\b|\bno prior\b", t) or _direction(t, True) in ("<=", "<")):
+            return None  # 'no more than N lines' inside an exclusion list is mis-sectioned/inverted: do not guess
         if re.search(r"\bnaive\b|\bno prior (?:systemic|anticancer|therapy|treatment)", t) and not _nums(t):
             return mk("prior_lines", "<=", (0.0,))
         m = re.search(r"(\d+|one|two|three|four|five)\*?\s*(or fewer|or more|or less)?\s*(?:prior|previous|previously)?\s*"
@@ -172,6 +187,9 @@ def parse_line(kind: str, field: str, line: str):
                      r"prior|previous|stage|cohort|advanced|metastatic|locally|unresectable|recurrent|without|therapy|"
                      r"treatment)\b|non-?melanoma", t):
             return None
+        if len(_cancer_groups(t)) > 1 or re.search(r"\band/or\b|nodal|\bnodes?\b|oligo|\ber\b|\ber\+|pgr|\bpr\b|hormone|receptor|"
+                                                   r"triple|metasta|documented|\bwith\b\s*:|\bmultiple\b", t):
+            return None
         found = []
         for code, name in CANCER_TEXT.items():
             if name in t or (code == "NSCLC" and "nsclc" in t) or (code == "colorectal" and "colon" in t):
@@ -183,6 +201,8 @@ def parse_line(kind: str, field: str, line: str):
             return None
         if re.search(r"\b(prior|previous|previously|received|treated|treatment|therapy|after|following|node|nodal)\b|\bcn\d", t):
             return None
+        if re.search(r"heart|cardi|valv|nyha|ejection|angina|hypertens|association|class\b|stage [a-d]\b|stage c|chronic|kidney|ckd", t):
+            return None  # 'Stage C or D' heart failure, kidney stage, NYHA class... are not cancer stage
         has3 = re.search(r"\b(iii|3)\b", t) is not None
         has4 = re.search(r"\b(iv|4)\b", t) is not None
         if has3 and has4:
@@ -197,6 +217,11 @@ def parse_line(kind: str, field: str, line: str):
             return None
         if re.search(r"atypical|uncommon|rare|pacc|sensitiz|resistan|acquired|copy number", t):
             return None
+        # the line is about a drug/treatment, a status, or alternatives, not 'patient carries variant X'
+        if re.search(r"inhibitor|\btkis?\b|treatment|therap|regardless|irrespective|and/or|overexpress|expression|"
+                     r"positive|\bstatus\b|amplif.*\bor\b|\bor\b.*(?:fusion|amplif|overexpress)|failure|progress|"
+                     r"prior|previous|\bmsi\b|instability|\bfor patients\b", t):
+            return None
         toks = set(re.findall(r"\b[A-Z]\d{2,4}[A-Z]\b", text))
         toks |= set(re.findall(r"exon \d+ (?:deletion|insertion|skipping)|fusion|amplification", t))
         if not toks and (len(text) > 90 or re.search(r"eligible|evidence|based on|result|determined|tested|tissue|blood|assay", t)):
@@ -209,7 +234,7 @@ def parse_line(kind: str, field: str, line: str):
         if not re.search(r"metasta|lesion|involvement|disease", t):
             return None
         if re.search(r"\d|previously treated|stable|eligible|allowed|unless|except|provided|\bif\b|without|\bno\b|"
-                     r"\bnot\b(?!\s+yet)|absence|negative|free of|mening", t):
+                     r"\bnot\b(?!\s+yet)|absence|negative|free of|mening|spinal|defined as|\\- ", t):
             return None
         return mk("brain_mets", "has", (True,))
     return None

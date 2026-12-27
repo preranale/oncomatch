@@ -94,3 +94,36 @@ def test_exception_sentence_stays_with_its_condition():
 def test_normal_sentences_still_split():
     from oncomatch.realdata import split_sentences
     assert len(split_sentences("ECOG performance status 0 or 1. Patients must have adequate organ function")) == 2
+
+
+# --- the 10 'wrong' parses found on the FIRST fresh sample (round 2): all must now abstain ---
+FRESH_WRONG = [
+    ("inclusion", "Treatment naive or have received prior standard therapy appropriate for tumor type and stage"),
+    ("exclusion", "Prior ≥Grade 3 immune-mediated adverse events (imAEs) or permanent discontinuation due to imAEs during anti-PD-(L)1 therapy."),
+    ("inclusion", "Patients must have the prespecified a central laboratory or previous test report confirming the presence of a specific FGFR2/3 mutation, fusion, or overexpression in tumor tissue or blood based on central laboratory test or previous test reports."),
+    ("exclusion", "No more than three line of previous systemic chemotherapy, excluding neo-adjuvant and adjuvant chemotherapy. (No limitation on hormone therapy"),
+    ("inclusion", "For patients enrolled in the pharmacokinetic study: no prior treatment with furmonertinib (either in combination or as monotherapy)"),
+    ("inclusion", "Pancreatic or breast cancer, as described below."),
+    ("inclusion", "Failure of prior osimertinib or other third-generation EGFR-TKI therapy as first-line therapy (regardless of EGFR T790M mutation status);"),
+    ("exclusion", "Prior treatment with KRAS G12C inhibitors or pan-KRAS/RAS inhibitors"),
+    ("exclusion", "Presence of symptomatic or severe valvular heart disease (severe by local echo graphic criteria or American Heart Association/American Cardiac College Stage C or D). iv"),
+    ("inclusion", "tyrosine kinase inhibitors [TKIs] targeting HER2 mutations, except for pan-HER class TKIs."),
+]
+
+
+@pytest.mark.parametrize("kind,line", FRESH_WRONG, ids=[str(i) for i in range(len(FRESH_WRONG))])
+def test_fresh_wrong_now_abstains(ex, kind, line):
+    assert analyse_line(ex, kind, line)["criterion"] is None
+
+
+@pytest.mark.parametrize("kind,line,expected", [
+    ("inclusion", "Previous chemotherapy for the advanced stage is ≤ 2 lines.", ("prior_lines", "<=", (2.0,), "")),
+    ("inclusion", "Subjects must have received ≤3 prior lines of therapy", ("prior_lines", "<=", (3.0,), "")),
+    ("inclusion", "Cutaneous, mucosal or uveal melanoma are permitted.", ("cancer", "==", ("melanoma",), "")),
+    ("inclusion", "Patients with non-small cell lung cancer (NSCLC) confirmed by histopathological examination", ("cancer", "==", ("NSCLC",), "")),
+    ("inclusion", "Stage IV (based on AJCC staging guidelines) at the time of enrollment.", ("stage", "==", (4.0,), "")),
+    ("inclusion", "Documented any known activating HER2 mutation.", ("biomarker", "has", (), "HER2")),
+])
+def test_fresh_correct_still_parse(ex, kind, line, expected):
+    c = analyse_line(ex, kind, line)["criterion"]
+    assert c is not None and (c.field, c.op, c.value, c.name) == expected
