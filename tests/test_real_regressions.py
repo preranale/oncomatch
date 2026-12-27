@@ -59,7 +59,8 @@ CASES = [
     # --- labelled missed or boundary: allowed to improve ---
     ("exclusion", "Age < 19 years", ("age", "<", (19.0,), "")),
     ("exclusion", "Individuals under the age of 18 years", ("age", "<", (18.0,), "")),
-    ("exclusion", "Received more than two chemotherapy regimens for metastatic breast cancer;", ("prior_lines", ">", (2.0,), "")),
+    # round 3: "for metastatic breast cancer" is a treatment setting we cannot model, so this now abstains (was a parse)
+    ("exclusion", "Received more than two chemotherapy regimens for metastatic breast cancer;", A),
 ]
 
 
@@ -127,3 +128,34 @@ def test_fresh_wrong_now_abstains(ex, kind, line):
 def test_fresh_correct_still_parse(ex, kind, line, expected):
     c = analyse_line(ex, kind, line)["criterion"]
     assert c is not None and (c.field, c.op, c.value, c.name) == expected
+
+
+# --- round 3: the 3 wrong + 11 partial parses found on the second fresh sample must now abstain or parse fully ---
+FRESH2_ABSTAIN = [
+    ("exclusion", "Gliomas harbouring a BRAF V600E mutation in paediatric (1 to \\<16 years) or TYA (16 to \\<18 years) patients"),
+    ("inclusion", "METex14 skipping mutation who had received 3 or more lines prior systemic therapies without MET inhibitor for the advanced NSCLC or"),
+    ("inclusion", "No prior systemic treatment for advanced or metastatic NSCLC"),
+    ("inclusion", "Adult patients undergoing colorectal surgery for colorectal cancer."),
+    ("inclusion", "EGFR-sensitive mutations (L858R, 19del);"),
+    ("exclusion", "Patients with brain metastases in the brain stem"),
+    ("inclusion", "Received ≥2 prior lines of systemic therapy, including a platinum-based regimen (single-agent or combination); must have achieved partial response (PR) or stable disease (SD) during or after that platinum-based treatment."),
+    ("inclusion", "Patients with mucosal or ocular melanoma are excluded; those with melanoma of unknown primary are also excluded."),
+    ("inclusion", "A histological diagnosis of melanoma and at least two in-transit lesions at distinct distances from the primary site."),
+    ("inclusion", "Patients have been confirmed by local laboratory to have one of the following EGFR mutations: 19Del or L858R (single or compound)"),
+]
+
+
+@pytest.mark.parametrize("kind,line", FRESH2_ABSTAIN, ids=[str(i) for i in range(len(FRESH2_ABSTAIN))])
+def test_fresh2_bad_now_abstains(ex, kind, line):
+    assert analyse_line(ex, kind, line)["criterion"] is None
+
+
+def test_age_range_with_two_bounds(ex):
+    c = analyse_line(ex, "inclusion", "Patients aged ≥18 years and ≤75 years")["criterion"]
+    assert (c.field, c.op, c.value) == ("age", "between", (18.0, 75.0))
+
+
+def test_age_bounds_ignore_parenthetical_aside(ex):
+    line = "Patients of both sexes, aged ≥18 years and ≤75 years (patients between 70-75 years old will be discussed in committee)."
+    c = analyse_line(ex, "inclusion", line)["criterion"]
+    assert (c.field, c.op, c.value) == ("age", "between", (18.0, 75.0))

@@ -1,0 +1,121 @@
+﻿id,nct_id,kind,line,system_output,label,note,labeler
+0,NCT06982521,inclusion,One or more known primary oncogenic PIK3CA mutation(s),biomarker has () PIK3CA,correct,,claude
+1,NCT02775461,inclusion,Known mutation carrier for STK11 (Peutz Jeghers Syndrome),biomarker has () STK11,correct,germline carrier of STK11 variant,claude
+2,NCT06783491,inclusion,"Patients of both sexes, aged ≥18 years and ≤75 years (patients between 70-75 years old will be discussed in committee).","age between (70.0, 75.0)",wrong,'aged >=18 and <=75' with a parenthetical '70-75': parsed as between 70 and 75; would wrongly rule out everyone under 70,claude
+3,NCT00823654,exclusion,"Participant has prior known infertility; infertility is defined as one year of inability to conceive despite unprotected intercourse and/or the need to use medication (e.g., clomiphene) or assisted reproductive technology (e.g., intrauterine insemination or in vitro fertilization) to attempt pregnancy.",(abstained),not_covered,,claude
+4,NCT05277844,inclusion,Patients with pathologically proven diagnosis of NSCLC,"cancer == ('NSCLC',)",correct,,claude
+5,NCT07237100,inclusion,Systolic blood pressure \< 160 mmHg and diastolic blood pressure \< 100 mmHg (Grade ≤ 2).,(abstained),not_covered,blood pressure not in schema,claude
+6,NCT05803382,inclusion,Eastern Cooperative Oncology Group (ECOG) performance status of 0-2 (Karnofsky \>= 60%),"ecog between (0.0, 2.0)",correct,,claude
+7,NCT06064812,inclusion,Phase I Study: ESR1 mutation status will be tested retrospectively,(abstained),not_covered,phase-specific,claude
+8,NCT06276283,exclusion,"Major surgery, excluding biopsy and diagnostic surgery, within 4 weeks of the dose of study drug, or expected major surgeries during the study period.",(abstained),not_covered,,claude
+9,NCT06207656,inclusion,ECOG performance status of 0 or 1. 9,"ecog between (0.0, 1.0)",correct,,claude
+10,NCT04802759,inclusion,Availability of a representative tumor specimen that is suitable for biomarker evaluation via central testing,(abstained),not_covered,,claude
+11,NCT04270591,inclusion,MET over-expression (IHC2+).,(abstained),not_covered,overexpression not modelled,claude
+12,NCT05803382,exclusion,"Because there is an unknown but potential risk for adverse events in nursing infants secondary to treatment of the mother with ZEN003694 (ZEN-3694), breastfeeding should be discontinued if the mother is treated with ZEN003694 (ZEN-3694)",(abstained),not_covered,,claude
+13,NCT07207070,exclusion,Presence of untreated or active central nervous system (CNS) metastases;,"brain_mets has (True,)",correct,untreated/active qualifier not modelled (same standard as earlier sets),claude
+14,NCT07181499,inclusion,Be able to understand the nature of the trial and complete the written informed consent form.,(abstained),not_covered,,claude
+15,NCT07244835,exclusion,"Participant has a significant medical condition, laboratory abnormality, or psychiatric illness that would prevent the participant from participating in the study, puts the participant at unacceptable risk if he/she were to participate in the study",(abstained),not_covered,,claude
+16,NCT04892693,exclusion,Adequately treated non-melanoma skin cancer or lentigo malignancy without evidence of disease,(abstained),not_covered,exception clause,claude
+17,NCT06793215,inclusion,Documentation of the presence of a KRAS G12C mutation,"biomarker has ('G12C',) KRAS",correct,,claude
+18,NCT06922591,inclusion,Is ≥18 years of age at the time of signature of the main study ICF.,"age >= (18.0,)",correct,,claude
+19,NCT06097156,inclusion,Histological confirmation of breast cancer,"cancer == ('breast',)",correct,,claude
+20,NCT07336732,exclusion,"Presence of symptomatic or uncontrolled brain metastases, carcinomatous meningitis, or spinal cord compression.",(abstained),not_covered,multi-condition list,claude
+21,NCT05770102,inclusion,Patients with colorectal cancer (CRC);,"cancer == ('colorectal',)",correct,,claude
+22,NCT04550104,inclusion,Histologically or cytologically confirmed NSCLC (patients where the local MDT agree the diagnosis is NSCLC after review of the available pathology and imaging at MDT can be enrolled after discussion with the CI).,"cancer == ('NSCLC',)",correct,,claude
+23,NCT06793215,inclusion,No prior systemic treatment for advanced or metastatic NSCLC,"prior_lines <= (0.0,)",partial,'for advanced or metastatic NSCLC' setting dropped; prior adjuvant therapy would wrongly rule out,claude
+24,NCT05797467,inclusion,"Both sexes, aged 18-75 years;","age between (18.0, 75.0)",correct,,claude
+25,NCT07483983,inclusion,Patients must have an ECOG performance status ≤1 at the time of screening,"ecog <= (1.0,)",correct,,claude
+26,NCT02781337,inclusion,Adult patients undergoing colorectal surgery for colorectal cancer.,"cancer == ('colorectal',)",partial,'undergoing colorectal surgery' dropped,claude
+27,NCT07371663,exclusion,Phase II Cohort 3 (Other Solid Tumors):Exclude KRAS/NRAS/BRAF mutations or MSI-H status.,(abstained),not_covered,cohort,claude
+28,NCT06775743,inclusion,"EGFR-sensitive mutations (L858R, 19del);","biomarker has ('L858R',) EGFR",partial,19del dropped from variant list; 19del patients wrongly ruled out,claude
+29,NCT06774989,inclusion,Adults ≥ 18 years of age,"age >= (18.0,)",correct,,claude
+30,NCT07207070,inclusion,ECOG 0 or 1;,"ecog between (0.0, 1.0)",correct,,claude
+31,NCT04802759,exclusion,"Symptomatic, untreated, or actively progressing central nervous system (CNS) metastases","brain_mets has (True,)",correct,,claude
+32,NCT07483983,exclusion,Patients unwilling to participate in the biological investigations and to perform blood and tissue sample collection as required in the protocol,(abstained),not_covered,,claude
+33,NCT07405801,exclusion,"Known and untreated, or active Central nervous system (CNS) metastases (progressing or requiring anticonvulsants or corticosteroids for symptomatic control)","brain_mets has (True,)",correct,qualifiers not modelled (same standard),claude
+34,NCT06966700,exclusion,"History of (noninfectious) pneumonitis/interstitial lung disease that required steroids, has current pneumonitis/interstitial lung disease or has suspected interstitial lung disease (ILD) or pneumonitis that cannot be ruled out by standard diagnostic assessments at Screening..",(abstained),not_covered,,claude
+35,NCT04550104,exclusion,Confirmed progressive disease during induction chemotherapy.,(abstained),not_covered,,claude
+36,NCT06887088,inclusion,"Patients with brain metastasis that debut as symptomatic, regardless of corticosteroid use","brain_mets has (True,)",correct,symptomatic qualifier not modelled; likely a brain-mets cohort,claude
+37,NCT07535112,inclusion,KRAS G12D mutated solid tumor,"biomarker has ('G12D',) KRAS",correct,,claude
+38,NCT06703398,inclusion,ECOG performance status 0-1;,"ecog between (0.0, 1.0)",correct,,claude
+39,NCT03947385,inclusion,Patient must be ≥18 years of age and able to provide written informed consent,"age >= (18.0,)",correct,,claude
+40,NCT06106802,exclusion,Uncontrolled central nervous system metastases,"brain_mets has (True,)",correct,,claude
+41,NCT07094204,exclusion,"Participant has received any investigational therapy within 28 days or 5 half-lives, whichever is longer, prior to the start of study intervention.",(abstained),not_covered,,claude
+42,NCT06887088,inclusion,Subjects aged ≥ 18 years.,"age >= (18.0,)",correct,,claude
+43,NCT07440290,exclusion,Gliomas harbouring a BRAF V600E mutation in paediatric (1 to \<16 years) or TYA (16 to \<18 years) patients,"biomarker has ('V600E',) BRAF",wrong,exclusion limited to paediatric glioma parsed as excluding any BRAF V600E patient,claude
+44,NCT06887088,exclusion,History of pneumonitis within the last 5 years.,(abstained),not_covered,,claude
+45,NCT04174352,exclusion,Women of childbearing potential (WOCP) must not be pregnant (confirmed by a negative urine/serum pregnancy test within 14 days of tamoxifen treatment),(abstained),not_covered,,claude
+46,NCT06790693,exclusion,"Known and untreated, or active CNS metastases","brain_mets has (True,)",correct,,claude
+47,NCT04150042,inclusion,Measurable or non-measurable disease by the revised response evaluation criteria in solid tumors (RECIST) v.1.1.,(abstained),not_covered,,claude
+48,NCT05236946,exclusion,Patients with brain metastases in the brain stem,"brain_mets has (True,)",partial,'in the brain stem' location dropped; wrongly excludes other brain mets,claude
+49,NCT07348965,inclusion,Patients with EGFR exon 19 deletion or exon 21 L858R mutation,"biomarker has ('L858R', 'exon 19 deletion') EGFR",correct,,claude
+50,NCT05770102,exclusion,"Patients with previously treated brain metastases are eligible, provided the patient has not experienced a seizure or had a clinically significant change in neurological status within 14 days (for adult patients) or 7 days (for paediatric patients) prior to the start of IMP administration",(abstained),not_covered,conditional,claude
+51,NCT07483983,inclusion,Patients should be able and willing to comply with study visits and procedures as per protocol,(abstained),not_covered,,claude
+52,NCT05398380,inclusion,The patient has undergone systemic chemotherapy for a minimum of 3 months at the time of screening and maximum of 2 lines of fluoropyrimidine based chemotherapy combined or not with irinotecan or oxaliplatin associated or no not with targeted therapy based in molecular biomarkers.,"prior_lines <= (2.0,)",partial,drug class and 3-month duration dropped,claude
+53,NCT07958743,inclusion,"Adequate organ and bone marrow function: ANC \>=1.5x10\^9/L, PLT \>=100x10\^9/L, HGB \>=100g/L; TBIL \<=1.5xULN; ALT/AST \<=3xULN (\<=5xULN with liver metastasis); Scr \<=1.5xULN or Clcr \>=50mL/min; APTT \<=1.5xULN; INR/PT \<=1.5xULN; LVEF \>50%",(abstained),not_covered,,claude
+54,NCT05277844,inclusion,Age \> 18 years,"age > (18.0,)",correct,,claude
+55,NCT06966700,inclusion,Has Eastern Cooperative Oncology Group (ECOG) performance status of 0 or 1 performed within 28 days before Cycle1 Day 1 (C1D1).,"ecog between (0.0, 1.0)",correct,,claude
+56,NCT06064812,inclusion,Age ≥ 60 years,"age >= (60.0,)",correct,,claude
+57,NCT07330596,exclusion,Patients who have received treatment for brain metastases and have been deemed stable by researchers may consider participating in this study;,(abstained),not_covered,,claude
+58,NCT07878871,exclusion,"History of (non-infectious) pneumonitis/interstitial lung disease requiring steroids, or current pneumonitis/interstitial lung disease requiring steroid therapy.",(abstained),not_covered,,claude
+59,NCT06970639,exclusion,"In the judgment of the investigator, the subject has other factors that may affect the results of the study or cause the forced termination of the study, such as alcohol abuse, drug abuse, suffering from other serious diseases (including mental diseases) requiring combined treatment, serious abnormal laboratory test values, family or social factors and other conditions that may affect the safety of the subject or the collection of test data.",(abstained),not_covered,,claude
+60,NCT07809893,inclusion,"Female subjects must be either postmenopausal for at least 1 year, have undergone surgical sterilization at least 6 weeks prior, or must agree to use appropriate contraceptive measures;",(abstained),not_covered,,claude
+61,NCT05803382,exclusion,Hepatic tumor burden \> 30% or peritoneal carcinomatosis,(abstained),not_covered,,claude
+62,NCT04790682,inclusion,Histologically-proven NSCLC.,"cancer == ('NSCLC',)",correct,,claude
+63,NCT06864624,inclusion,EGFR exon 20 insertion mutation confirmed by an approved local laboratory.,"biomarker has ('exon 20 insertion',) EGFR",correct,,claude
+64,NCT07336732,inclusion,No prior systemic therapy for locally advanced or metastatic NSCLC.,"prior_lines <= (0.0,)",partial,'for locally advanced or metastatic NSCLC' setting dropped,claude
+65,NCT07406126,inclusion,Histologically confirmed primary adenocarcinoma of the colon or rectum,"cancer == ('colorectal',)",correct,,claude
+66,NCT07005102,exclusion,History of any malignancy other than disease under study except for,(abstained),not_covered,,claude
+67,NCT07321015,inclusion,"Received ≥2 prior lines of systemic therapy, including a platinum-based regimen (single-agent or combination); must have achieved partial response (PR) or stable disease (SD) during or after that platinum-based treatment.","prior_lines >= (2.0,)",partial,platinum and response requirements dropped,claude
+68,NCT07586891,inclusion,Patients with mucosal or ocular melanoma are excluded; those with melanoma of unknown primary are also excluded.,"cancer == ('melanoma',)",partial,line EXCLUDES mucosal/ocular melanoma; parsed only as 'has melanoma',claude
+69,NCT04550104,exclusion,Current or prior use of immunosuppressive medication within 14 days before the first dose of durvalumab.,(abstained),not_covered,,claude
+70,NCT04270591,inclusion,Histologically or cytologically confirmed diagnosis of NSCLC including PSC.,"cancer == ('NSCLC',)",correct,,claude
+71,NCT06092086,inclusion,"No prior systemic NSCLC treatment for advanced (Stage IIIB/C not amenable for multimodality treatment) or metastatic (Stage IV) disease, including molecularly targeted agents (e.g., ALK TKIs), angiogenesis inhibitors, immunotherapy, or chemotherapy","prior_lines <= (0.0,)",partial,'for advanced or metastatic' setting dropped,claude
+72,NCT04792463,inclusion,Patients who meet any of the following criteria:,(abstained),not_covered,,claude
+73,NCT06994208,inclusion,diagnosis of cutaneous melanoma even non-primary,"cancer == ('melanoma',)",correct,,claude
+74,NCT06982521,exclusion,Known active uncontrolled or symptomatic CNS metastases associated with progressive neurological symptoms or requiring ongoing corticosteroids or anticonvulsants for symptomatic control,"brain_mets has (True,)",correct,,claude
+75,NCT06776757,exclusion,".Presence of psychiatric disorders that prevent the patient from cooperating with the treatment; 21.A history or evidence of diseases that may interfere with the trial results, hinder the subject's full participation in the study, abnormal treatment or laboratory test values, or any other situation the investigator deems unsuitable for inclusion, including potential risks considered by the investigator that would make the participant unsuitable for this study.",(abstained),not_covered,,claude
+76,NCT03424005,exclusion,Eligibility only for the control arm,(abstained),not_covered,,claude
+77,NCT06401421,inclusion,The participant or a legally authorized representative must provide study-specific informed consent prior to study entry.,(abstained),not_covered,,claude
+78,NCT04777084,inclusion,"Myocardial enzyme spectrum is within the normal range (for example, simple laboratory abnormalities that are judged by the investigator to be of no clinical significance are also allowed to be included in the group); 11",(abstained),not_covered,,claude
+79,NCT07483983,exclusion,Patients with HIV infection on antiviral therapy and undetectable viral load are allowed with a requirement for regular monitoring for reactivation for the duration of treatment on study per local or institutional guidelines,(abstained),not_covered,,claude
+80,NCT07532434,exclusion,"Inability to Follow-up: Significant psychological, social, or geographical factors that would prevent regular long-term follow-up (3 years)",(abstained),not_covered,,claude
+81,NCT05277844,inclusion,"Adequate end-organ function CBC/differential obtained within 15 days prior to registration on study, with adequate bone marrow function defined as follows:",(abstained),not_covered,,claude
+82,NCT04658303,inclusion,A histological diagnosis of melanoma and at least two in-transit lesions at distinct distances from the primary site. Patients may be enrolled on the basis of a diagnosis of in-transit disease by a treating melanoma oncologist.,"cancer == ('melanoma',)",partial,'at least two in-transit lesions' dropped,claude
+83,NCT05358379,inclusion,Males or females aged ≥ 18 years.,"age >= (18.0,)",correct,,claude
+84,NCT04174352,exclusion,Ongoing treatment with other investigational agents,(abstained),not_covered,,claude
+85,NCT07336732,exclusion,Active keratitis or ulcerative keratitis.,(abstained),not_covered,,claude
+86,NCT06922591,exclusion,Has uncontrolled intercurrent illness that will limit compliance with the study requirements.,(abstained),not_covered,,claude
+87,NCT06887088,inclusion,Performance status ECOG PS 0-2 (see Appendix 7).,"ecog between (0.0, 2.0)",correct,,claude
+88,NCT05236946,inclusion,Patients with asymptomatic Synchronous or Metachronous brain metastases,"brain_mets has (True,)",correct,asymptomatic qualifier not modelled,claude
+89,NCT07920770,inclusion,Age 18 to 75 years,"age between (18.0, 75.0)",correct,,claude
+90,NCT03947385,exclusion,Known symptomatic brain metastases,"brain_mets has (True,)",correct,,claude
+91,NCT07958743,inclusion,Negative pregnancy test within 7 days before first dose for females of childbearing potential; effective contraception for 6 months after last dose,(abstained),not_covered,,claude
+92,NCT05598528,inclusion,"Cooperate with the provision of clinicopathological data, imaging data, sample collection, and follow-up required for the research process, and agree to use the test data for subsequent research and product development;",(abstained),not_covered,,claude
+93,NCT06966700,inclusion,Provides a core needle biopsy from the primary breast tumor at screening to the central laboratory.,(abstained),not_covered,,claude
+94,NCT06401421,exclusion,Prior allogeneic hematopoietic stem cell transplant.,(abstained),not_covered,,claude
+95,NCT05256290,exclusion,Poorly controlled gastrointestinal disorders.,(abstained),not_covered,,claude
+96,NCT06401421,exclusion,Completed all therapy for any previous hematologic malignancy \< 5 years ago.,(abstained),not_covered,,claude
+97,NCT05256290,inclusion,"Non-classical driver EGFR mutations (eg, L861R, S768I, G719X).",(abstained),not_covered,atypical variants,claude
+98,NCT06064812,inclusion,Criteria for ER positivity: Immunohistochemistry staining shows nuclear staining in ≥10% of tumor cells,(abstained),not_covered,ER status not in schema,claude
+99,NCT07237100,inclusion,Patients must be ≥ 18 years of age,"age >= (18.0,)",correct,,claude
+100,NCT07330596,inclusion,ECOG score: 0-2 points;,"ecog between (0.0, 2.0)",correct,,claude
+101,NCT07198321,exclusion,Known allergy to the study drug or its components.,(abstained),not_covered,,claude
+102,NCT06790693,inclusion,Eastern Cooperative Oncology Group (ECOG) Performance Status of 0 or 1,"ecog between (0.0, 1.0)",correct,,claude
+103,NCT04802759,exclusion,"History of malignancy other than breast cancer within 3 years prior to screening, with the exception of those with a negligible risk of metastasis or death",(abstained),not_covered,,claude
+104,NCT04174352,exclusion,"Women who are postmenopausal for at least 1 year or surgically sterile (bilateral tubal ligation, bilateral oophorectomy, or hysterectomy) are not considered to be WOCP.",(abstained),not_covered,,claude
+105,NCT04270591,inclusion,METex14 skipping mutation who had received 3 or more lines prior systemic therapies without MET inhibitor for the advanced NSCLC or,"prior_lines >= (3.0,)",wrong,METex14 subgroup with trailing 'or'; parsed as everyone needs >=3 prior lines,claude
+106,NCT07094204,exclusion,Participant has symptomatic or untreated central nervous system (CNS) metastases,"brain_mets has (True,)",correct,,claude
+107,NCT06887088,inclusion,Patients eligible for inclusion in this study must meet all the following criteria:,(abstained),not_covered,,claude
+108,NCT06064812,inclusion,Phase II Study: Only subjects with confirmed ESR1 mutations will be enrolled (see Appendix 5 for details).,(abstained),not_covered,phase-specific study line,claude
+109,NCT05803382,inclusion,Patients must have measurable disease,(abstained),not_covered,measurable disease not in schema,claude
+110,NCT06864624,inclusion,"Female patients should take contraceptive measures from the start of screening to the 6 weeks after last dose, should not breastfeed, and should have a negative pregnancy test (blood or urine β-human chorionic gonadotropin) at screening.",(abstained),not_covered,,claude
+111,NCT05398380,inclusion,"Demonstrated stability or partial regression of CRLM following RECIST criteria v 1.1., at minimum 3 months since the last treatment received and immediately prior to screening.",(abstained),not_covered,,claude
+112,NCT06775743,exclusion,"Patients who have received cancer vaccines or received other vaccines within 4 weeks before starting treatment (Note: Seasonal influenza vaccines are often inactivated vaccines and are allowed, while intranasal preparations are usually live attenuated vaccines and are not allowed).",(abstained),not_covered,,claude
+113,NCT07136181,inclusion,ECOG Performance status ≤ 2,"ecog <= (2.0,)",correct,,claude
+114,NCT06973564,inclusion,Patients must have KRAS alterations.,biomarker has () KRAS,correct,,claude
+115,NCT04802759,inclusion,"Willingness to have a representative tumor specimen that is suitable for biomarker evaluation via central testing submitted, if available",(abstained),not_covered,,claude
+116,NCT06674343,inclusion,Patients have been confirmed by local laboratory to have one of the following EGFR mutations: 19Del or L858R (single or compound),"biomarker has ('L858R',) EGFR",partial,19Del dropped from 'one of the following' list,claude
+117,NCT07861932,inclusion,Documented activating PIK3CA mutation,biomarker has () PIK3CA,correct,,claude
+118,NCT06276283,exclusion,"Severe allergic reaction to DZD9008, bevacizumab, or their excipients.",(abstained),not_covered,,claude
+119,NCT05424692,inclusion,Colorectal cancer patients who need adjuvant therapy after radical surgery and have not received neoadjuvant therapy,(abstained),not_covered,needs adjuvant/neoadjuvant context,claude

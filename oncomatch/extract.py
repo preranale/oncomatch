@@ -130,6 +130,10 @@ def parse_line(kind: str, field: str, line: str):
     if field == "age":
         if not re.search(r"\b(age|aged|years?|old|older)\b", t):
             return None
+        t = re.sub(r"\([^)]*\)", " ", t)  # parenthetical asides ("patients between 70-75 will be discussed") are not the rule
+        both = re.search(r"(?:≥|>=|at least)\s*(\d+).*?(?:≤|<=|at most|no more than)\s*(\d+)", t)
+        if both:
+            return mk("age", "between", tuple(sorted((float(both.group(1)), float(both.group(2))))))
         m = re.search(r"(\d+)\s*(?:-|–|to|through|and)\s*(\d+)", _UNITS.sub("", t))
         if m:
             return mk("age", "between", tuple(sorted((float(m.group(1)), float(m.group(2))))))
@@ -150,6 +154,9 @@ def parse_line(kind: str, field: str, line: str):
         if re.search(r"adverse|toxicit|immune|discontinu|\bor have\b|\bnaive or\b|contain|\bsince\b|eligible|"
                      r"\bregardless\b|\bwithin\b|\bfor patients\b|\bparticipants enrolled\b|enrolled in", t):
             return None
+        if (_genes_in(text) or re.search(r"exon|mutation|\bor\s*$|\bfor (?:locally advanced|advanced|metastatic)[^.;]*\b(?:nsclc|melanoma|breast|colorectal|cancer|stage)\b|fluoro|platin|"
+                                         r"irinotecan|\bincluding\b|\bminimum\b|\bmonths?\b|\bresponse\b", t)):
+            return None  # a subgroup, a treatment setting, a drug class or a duration is attached: not a plain count
         if re.search(r"\bno prior (?:treatment|therapy) with\b|\bprior treatment with\b", t):
             return None  # names a drug, not 'any systemic therapy'
         if kind == "exclusion" and (re.search(r"\bnaive\b|\bno prior\b", t) or _direction(t, True) in ("<=", "<")):
@@ -188,7 +195,7 @@ def parse_line(kind: str, field: str, line: str):
                      r"treatment)\b|non-?melanoma", t):
             return None
         if len(_cancer_groups(t)) > 1 or re.search(r"\band/or\b|nodal|\bnodes?\b|oligo|\ber\b|\ber\+|pgr|\bpr\b|hormone|receptor|"
-                                                   r"triple|metasta|documented|\bwith\b\s*:|\bmultiple\b", t):
+                                                   r"triple|metasta|documented|\bwith\b\s*:|\bmultiple\b|exclud|lesion|at least|surg|undergoing|resection", t):
             return None
         found = []
         for code, name in CANCER_TEXT.items():
@@ -220,8 +227,10 @@ def parse_line(kind: str, field: str, line: str):
         # the line is about a drug/treatment, a status, or alternatives, not 'patient carries variant X'
         if re.search(r"inhibitor|\btkis?\b|treatment|therap|regardless|irrespective|and/or|overexpress|expression|"
                      r"positive|\bstatus\b|amplif.*\bor\b|\bor\b.*(?:fusion|amplif|overexpress)|failure|progress|"
-                     r"prior|previous|\bmsi\b|instability|\bfor patients\b", t):
+                     r"prior|previous|\bmsi\b|instability|\bfor patients\b|glioma|paediatric|pediatric|\btya\b|child", t):
             return None
+        if re.search(r"\b\d+\s*del\b|\bdel\d+\b|\bins\b", t):
+            return None  # shorthand variants (19del) are not captured: we would silently drop part of a variant list
         toks = set(re.findall(r"\b[A-Z]\d{2,4}[A-Z]\b", text))
         toks |= set(re.findall(r"exon \d+ (?:deletion|insertion|skipping)|fusion|amplification", t))
         if not toks and (len(text) > 90 or re.search(r"eligible|evidence|based on|result|determined|tested|tissue|blood|assay", t)):
@@ -234,7 +243,7 @@ def parse_line(kind: str, field: str, line: str):
         if not re.search(r"metasta|lesion|involvement|disease", t):
             return None
         if re.search(r"\d|previously treated|stable|eligible|allowed|unless|except|provided|\bif\b|without|\bno\b|"
-                     r"\bnot\b(?!\s+yet)|absence|negative|free of|mening|spinal|defined as|\\- ", t):
+                     r"\bnot\b(?!\s+yet)|absence|negative|free of|mening|spinal|brain ?stem|defined as|\\- ", t):
             return None
         return mk("brain_mets", "has", (True,))
     return None
