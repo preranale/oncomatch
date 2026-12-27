@@ -28,7 +28,7 @@ In trial matching, telling a patient they qualify when they don't is the costly 
 
 ```
 pip install numpy scikit-learn pytest
-python -m pytest -q             # 10 tests
+python -m pytest -q             # 101 tests
 python -m oncomatch.evals       # ~2 s, writes results/report.md
 ```
 
@@ -47,25 +47,44 @@ python -m oncomatch.evals       # ~2 s, writes results/report.md
 
 On unseen wording the system abstains more (sends 8.2% of pairs to review versus 5.1% on seen wording) instead of making errors.
 
+## Results on real ClinicalTrials.gov text
+
+The synthetic numbers above are flattering, because the text comes from templates. So the extractor was run on **143 real trials** (NSCLC, breast, colorectal, melanoma) from the ClinicalTrials.gov API, which split into 3,469 criterion lines.
+
+**How it was measured.** Lines were sampled (60 parsed + 60 abstained), labelled by hand as `correct` / `partial` / `wrong` (for parsed lines) or `not_covered` / `missed` (for abstained lines), and the parser was fixed in rounds. Each "after" number below comes from a **new sample the fixes never saw**; a sample used for fixing is never reused as the final measurement.
+
+| parsed lines | original parser | after round 1 (fresh sample) | after round 2 (fresh sample, held out) |
+|---|---|---|---|
+| fully correct | 35% | 62% | **77%** |
+| partly right | 20% | 22% | 18% |
+| **wrong** | **45%** | 17% | **5%** |
+
+| abstained lines | original | round 1 | round 2 |
+|---|---|---|---|
+| should have parsed (missed) | 12% | 3% | 0% |
+
+What this shows:
+
+- The first version, which looked perfect on synthetic text (0% silent errors), was **silently wrong on 45% of the real lines it parsed**. Typical failures: "non-melanoma" read as melanoma, immune side-effects read as a prior line of therapy, "prior treatment with KRAS G12C inhibitors" read as having the G12C mutation, "19del" dropped from a variant list.
+- Making the parser abstain on anything with alternatives, drug mentions, subgroups or qualifiers cut wrong parses to 5% (3 of 60), at the price of coverage: the rule-based parser now handles only about **5% of all real criterion lines**. The other ~95% go to review. That is the case for the LLM extractor in Step 3, measured on the same labelled sets.
+- Each bug found is pinned by a regression test built from the real line (`tests/test_real_regressions.py`).
+
+**Caveats, stated plainly:** the labels were made by an AI assistant (Claude) and spot-checked by the author, not by a clinician. 3 wrong lines out of 60 is a small sample, so the true rate has a wide error bar. For brain-metastasis exclusions the qualifier ("untreated", "symptomatic") is not modelled, and such lines were counted correct; a patient with treated, stable metastases could be wrongly ruled out. Lines are scored one at a time, so cohort-level logic is out of scope.
+
+Reproduce: `python scripts/make_fresh_sample.py`, `python scripts/apply_labels.py ...`, `python scripts/eval_labeled.py <labeled csv>`.
+
 ## Honest limits
 
-- Patients, trials and eligibility text are all generated. The text comes from templates, so the extraction results show the method works on this grammar, not on real ClinicalTrials.gov text, which is far messier (nested logic, time windows, ranges of lab values, free-form exceptions). The 0.000 silent-error figure applies to this synthetic grammar only.
+- Patients, trials and eligibility text are all generated. The text comes from templates, so the extraction results show the method works on this grammar, not on real ClinicalTrials.gov text, which is far messier (nested logic, time windows, ranges of lab values, free-form exceptions). The 0.000 silent-error figure applies to this synthetic grammar only; the real-data section above shows what happens on real text.
 - The matcher's invariant (a masked record can never flip a correct answer) is proven by a test, but it assumes the criteria were extracted correctly.
 - Criteria types are limited to 8 fields. There is no ontology mapping (e.g. disease names to standard codes), no temporal reasoning and no OR/AND nesting.
-- The public data sources (ClinicalTrials.gov API, CIViC, ClinVar, NCBI) were not reachable from the environment this was built in, so nothing here has touched real data.
+- Patients are still synthetic. Only the trial text is real. Matching on real patients would need approved, de-identified data.
+- The rule-based parser handles ~5% of real lines (see above); coverage is the open problem.
 
 ## Roadmap (one step at a time)
 
 - [x] **Step 1:** core matcher, synthetic data, evaluation, tests (this commit)
-- [ ] **Step 2:** real ClinicalTrials.gov criteria and a hand-labelled test set
+- [x] **Step 2:** real ClinicalTrials.gov criteria, 360 hand-labelled lines, parser rebuilt to abstain (45% -> 5% wrong)
 - [ ] **Step 3:** LLM extractor behind the same interface, compared on recall, silent errors and cost
 - [ ] **Step 4:** multi-agent layer (extractor, verifier, clarifier) with every action logged
 - [ ] **Step 5:** CIViC biomarker evidence and variant normalization
-
-## Next steps
-
-1. Pull real eligibility text from the ClinicalTrials.gov API v2 and measure how much the template-trained extractor degrades. Hand-label 50 criteria as an honest test set.
-2. Add an LLM extractor behind the same `extract(text)` interface and compare it to the ML extractor on recall, silent errors and cost.
-3. Add biomarker evidence from CIViC (open data) so each match shows why the biomarker matters.
-4. Normalize variants (HGVS) and disease names to standard vocabularies.
-5. Wrap it as an agent: ask for the missing field, then re-run the match, with every action logged.
