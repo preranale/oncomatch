@@ -199,6 +199,8 @@ def parse_line(kind: str, field: str, line: str):
             return None
         toks = set(re.findall(r"\b[A-Z]\d{2,4}[A-Z]\b", text))
         toks |= set(re.findall(r"exon \d+ (?:deletion|insertion|skipping)|fusion|amplification", t))
+        if not toks and (len(text) > 90 or re.search(r"eligible|evidence|based on|result|determined|tested|tissue|blood|assay", t)):
+            return None  # "any alteration" is only safe on a short, plain line; otherwise we'd be guessing
         return mk("biomarker", "has", tuple(sorted(toks)), next(iter(genes)))
 
     if field == "brain_mets":
@@ -207,7 +209,7 @@ def parse_line(kind: str, field: str, line: str):
         if not re.search(r"metasta|lesion|involvement|disease", t):
             return None
         if re.search(r"\d|previously treated|stable|eligible|allowed|unless|except|provided|\bif\b|without|\bno\b|"
-                     r"\bnot\b(?!\s+yet)|absence|negative|free of", t):
+                     r"\bnot\b(?!\s+yet)|absence|negative|free of|mening", t):
             return None
         return mk("brain_mets", "has", (True,))
     return None

@@ -1,0 +1,121 @@
+id,label,note
+0,correct,active/untreated CNS mets exclusion; treated-stable qualifier not modelled (same standard as dev set)
+1,not_covered,'109/L' is a flattened 10^9/L; abstaining on the garbled unit is fine
+2,not_covered,conditional on subtype (TNBC)
+3,correct,
+4,not_covered,histology type is not in the schema
+5,not_covered,
+6,correct,untreated qualifier not modelled
+7,correct,active/untreated qualifier not modelled
+8,not_covered,
+9,not_covered,giant glued paragraph
+10,correct,any NRAS mutation
+11,not_covered,
+12,correct,ANC 1.5 x10^9/L matches schema unit
+13,correct,
+14,not_covered,stable brain mets is conditional
+15,not_covered,
+16,missed,NSCLC + metastatic: cancer type could be parsed; abstained by the conservative rule
+17,partial,'and/or MSI' dropped
+18,partial,oligometastatic condition and truncated 'with: i' dropped
+19,not_covered,
+20,not_covered,
+21,correct,
+22,not_covered,
+23,not_covered,cohort-specific
+24,correct,
+25,not_covered,
+26,correct,qualifiers not modelled
+27,correct,
+28,partial,HER2 positive (overexpression) is not the same as a mutation
+29,correct,
+30,correct,
+31,correct,
+32,correct,
+33,correct,
+34,not_covered,
+35,wrong,'treatment naive OR prior standard therapy' parsed as prior_lines<=0; wrongly rules out pretreated patients
+36,not_covered,
+37,not_covered,hemoglobin not in schema
+38,not_covered,
+39,not_covered,
+40,correct,
+41,not_covered,
+42,not_covered,
+43,partial,nodal involvement dropped
+44,wrong,immune-related adverse events on prior therapy read as 'at least 1 prior line'; nonsense exclusion
+45,not_covered,
+46,not_covered,
+47,not_covered,
+48,wrong,"'mutation, fusion, OR overexpression' reduced to fusion only; FGFR2/3 two genes"
+49,not_covered,
+50,not_covered,no constraint
+51,correct,
+52,correct,
+53,not_covered,
+54,correct,
+55,not_covered,
+56,not_covered,list header
+57,correct,
+58,correct,
+59,not_covered,
+60,correct,
+61,not_covered,
+62,not_covered,
+63,not_covered,
+64,correct,symptomatic qualifier not modelled
+65,not_covered,
+66,not_covered,
+67,correct,
+68,partial,ER+/PgR+ receptor status dropped
+69,partial,specific CDK4/6i requirement dropped; >=1 line is only necessary
+70,not_covered,
+71,partial,spinal cord compression and the 'or' conditions dropped
+72,partial,two glued sentences; plain 'brain metastases' contradicts 'symptomatic uncontrolled'
+73,correct,
+74,not_covered,
+75,partial,documented metastasis dropped
+76,correct,
+77,correct,
+78,not_covered,
+79,partial,platinum progression-free interval clause dropped
+80,not_covered,
+81,correct,
+82,wrong,'no more than three lines' under an EXCLUSION header parsed as exclusion of <=3 lines: inverted
+83,not_covered,
+84,not_covered,"melanoma OR NSCLC: two cancers, schema takes one"
+85,not_covered,
+86,wrong,"drug-specific, subgroup-only line parsed as prior_lines<=0"
+87,partial,"T790M right, rest of the sentence ignored"
+88,not_covered,
+89,wrong,'Pancreatic OR breast cancer' parsed as breast only; wrongly rules out pancreatic
+90,not_covered,
+91,not_covered,
+92,missed,unresectable stage III/IV melanoma: cancer type and stage could be parsed
+93,correct,
+94,correct,
+95,correct,
+96,wrong,line says 'regardless of T790M status' but parsed as requiring T790M
+97,correct,
+98,not_covered,albumin not in schema
+99,not_covered,
+100,correct,
+101,wrong,prior TREATMENT with KRAS G12C inhibitors parsed as having the G12C mutation
+102,wrong,cardiac 'Stage C or D' read as cancer stage IV
+103,not_covered,
+104,not_covered,
+105,correct,
+106,not_covered,
+107,partial,'since platinum resistance' qualifier dropped
+108,not_covered,
+109,not_covered,
+110,not_covered,
+111,not_covered,
+112,partial,drug-class note ignored; >=1 line is only necessary
+113,correct,
+114,not_covered,
+115,not_covered,
+116,correct,
+117,wrong,sentence fragment about prior HER2 TKIs parsed as HER2 mutation
+118,not_covered,
+119,not_covered,

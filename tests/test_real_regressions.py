@@ -77,3 +77,20 @@ def test_real_line(ex, kind, line, expected):
 
 def test_giant_paragraph_abstains(ex):
     assert analyse_line(ex, "inclusion", "At least 1 prior line of therapy. " * 20)["criterion"] is None
+
+
+# --- leftovers found after the first re-check of the 120 dev lines ---
+def test_gene_without_variant_abstains(ex):
+    line = "Evidence of an eligible PIK3CA mutation based on pre-existing test results from blood or tumor tissue."
+    assert analyse_line(ex, "inclusion", line)["criterion"] is None
+
+
+def test_exception_sentence_stays_with_its_condition():
+    from oncomatch.realdata import split_sentences
+    line = "Active brain metastasis or carcinomatous meningitis. If participants have had brain metastases resected, they may be eligible if: (1) at least 4 weeks"
+    assert len(split_sentences(line)) == 1
+
+
+def test_normal_sentences_still_split():
+    from oncomatch.realdata import split_sentences
+    assert len(split_sentences("ECOG performance status 0 or 1. Patients must have adequate organ function")) == 2

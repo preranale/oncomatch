@@ -16,8 +16,21 @@ _INLINE_HEADER = re.compile(r"\s*\(?\b(?:Key\s+)?(Inclusion|Exclusion)\s+Criteri
 _SENTENCE = re.compile(r"(?<=[a-z0-9\)\]])\.\s+(?=[A-Z])")
 
 
+_EXCEPTION_START = re.compile(r"^(if|unless|except|exceptions?|however|provided|participants? .{0,60}\bmay\b|patients? .{0,60}\bmay\b)", re.I)
+
+
 def split_sentences(line: str):
-    return [x.strip() for x in _SENTENCE.split(line) if x.strip()]
+    """Split into sentences, but keep an exception sentence ('If ... they may be eligible') glued to the
+    sentence it qualifies, so the parser sees the condition and abstains instead of dropping the exception."""
+    out = []
+    for x in (x.strip() for x in _SENTENCE.split(line)):
+        if not x:
+            continue
+        if out and _EXCEPTION_START.match(x):
+            out[-1] += ". " + x
+        else:
+            out.append(x)
+    return out
 
 
 def split_criteria(text: str):
