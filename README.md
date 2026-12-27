@@ -4,7 +4,7 @@ A clinical-trial eligibility matcher for precision oncology that **abstains inst
 
 Given a trial's free-text eligibility criteria and a patient record that may have missing fields (untested biomarkers, no labs yet), it answers `ELIGIBLE`, `INELIGIBLE` or `NEEDS_REVIEW`, and lists which criteria are unknown.
 
-> Research prototype on **synthetic data**. Not medical software, not for clinical use. No real patient data, and nothing from any employer or sponsor, is in this repo.
+> Research prototype: **synthetic patients, real trial text** (public ClinicalTrials.gov). Not medical software, not for clinical use. No real patient data, and nothing from any employer or sponsor, is in this repo.
 
 ## Why this design
 
@@ -83,7 +83,7 @@ Reproduce: `python scripts/make_fresh_sample.py`, `python scripts/apply_labels.p
 
 ## Roadmap (one step at a time)
 
-- [x] **Step 1:** core matcher, synthetic data, evaluation, tests (this commit)
+- [x] **Step 1:** core matcher, synthetic data, evaluation, tests
 - [x] **Step 2:** real ClinicalTrials.gov criteria, 360 hand-labelled lines, parser rebuilt to abstain (45% -> 5% wrong)
 - [ ] **Step 3:** LLM extractor behind the same interface, compared on recall, silent errors and cost
 - [ ] **Step 4:** multi-agent layer (extractor, verifier, clarifier) with every action logged
